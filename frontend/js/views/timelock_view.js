@@ -29,11 +29,12 @@ window.VSTimelock = {
           <tbody>
             <tr v-for="r in rows" :key="r.id">
               <td>{{ r.code }}</td><td>{{ r.proposal_id }}</td>
-              <td><span class="tag" :class="r.status==='ready'?'ok':(r.status==='queued'?'warn':'')">{{ r.status }}</span></td>
+              <td><span class="tag" :class="r.status==='ready'?'ok':(r.status==='queued'?'warn':(r.status==='vetoed'?'bad':''))">{{ r.status }}</span></td>
               <td>{{ fmt(r.eta_at) }}</td>
               <td>
                 <button class="btn ghost" v-if="r.status==='queued'" @click="ready(r.id)">标为可执行</button>
                 <button class="btn ghost" v-if="['queued','ready'].includes(r.status)" @click="cancel(r.id)">取消</button>
+                <span v-if="r.status==='vetoed'" class="msg err">已否决 · 不可执行</span>
               </td>
             </tr>
           </tbody>

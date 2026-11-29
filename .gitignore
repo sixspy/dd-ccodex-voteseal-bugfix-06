@@ -1,0 +1,9 @@
+# Python 环境与缓存
+.venv/
+__pycache__/
+*.pyc
+
+# 测试/探针运行时库（生产 app.db 与既有约定另计）
+data/test_bugfix06_*.db
+data/e2e_server.db
+data/probe_*.db
